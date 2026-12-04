@@ -57,7 +57,7 @@ main { min-block-size: 55vh; }
 .lede { font-size: clamp(1.06rem, 1.8vw, 1.32rem); max-width: 40ch; line-height: 1.6; }
 .hero .link-list { margin-block-start: 1.85rem; align-items: center; }
 .link-list a, .text-link { display: inline-flex; align-items: center; min-block-size: 44px; font-weight: 650; }
-.button { display: inline-flex; width: fit-content; align-items: center; min-block-size: 46px; padding: .5rem 1rem; background: var(--navy); border: 1px solid var(--navy); color: white; font-weight: 600; text-decoration: none; }
+.button { display: inline-flex; width: fit-content; align-items: center; min-block-size: 46px; padding: .5rem 1rem; background: var(--navy); border: 1px solid var(--navy); color: white; font-weight: 650; text-decoration: none; }
 .button:hover { background: #28495e; }
 .portrait { background: #e5e2db; }
 .hero .portrait img { width: 100%; max-height: 31rem; aspect-ratio: 16 / 17; object-fit: cover; object-position: 50% 33%; }
@@ -193,6 +193,7 @@ figcaption { padding-block-start: .65rem; color: var(--muted); font-size: .875re
   padding: 0;
 }
 .press-briefs a { font-weight: 650; }
+.press-entry-logo { width: min(100%, 14rem); margin-block-end: .65rem; }
 
 @keyframes press-scroll { to { transform: translateX(-50%); } }
 
