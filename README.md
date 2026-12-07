@@ -13,13 +13,13 @@ A buildless, seven-page website for GitHub Pages. Edit the HTML directly. The si
 
 ## Deployment
 
-The existing public site is https://olumorotiadegboyega.github.io/portfolio/. Merge the redesign only after review and verify the resulting Pages deployment. The redesign uses relative asset and page links, so it works under the existing project subdirectory with no workflow or custom domain. The original portrait path is retained. The original template and its assets are recoverable from Git history.
+The public site is https://morotiadegboyega.com/. GitHub Pages serves the HTML directly from the configured publishing branch. Keep `CNAME` in the published root and verify the Pages deployment after changes. The original portrait path is retained. The original template and its assets are recoverable from Git history.
 
 ## Search and sharing
 
 Each page has its own title, description, canonical URL and Open Graph metadata. Home and About share the same Schema.org Person identifier and use both names in the profile metadata. The `sameAs` references point to LinkedIn, Instagram, YouTube, GitHub and the Stockholm Water Foundation profile. The footer links to the social profiles on every page and labels the YouTube channel as WIP. Media and Speaking lists coverage and institutional sources as ordinary HTML links. The sitemap contains the seven canonical portfolio pages. Third-party profiles and coverage belong in page links and, for profiles identifying the same person, in `sameAs`.
 
-After the approved release, submit the project’s `sitemap.xml` in the matching Google Search Console property and inspect the Home and About URLs. Robots policies are fetched from the origin root. GitHub serves this repository’s `robots.txt` under `/portfolio/`, so use the sitemap’s direct URL for submission and configure root robots directives only if you control the root site. If the public URL changes later, update the canonical, Open Graph, structured data and sitemap URLs together. The review copy uses a noindex directive.
+Submit https://morotiadegboyega.com/sitemap.xml in the matching Google Search Console property and inspect the Home and About URLs after deployment. The root `robots.txt` references that sitemap. Keep canonical, Open Graph, structured data and sitemap URLs consistent with the public domain.
 
 ## Sources, photos and remaining review items
 
