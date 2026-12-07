@@ -1,6 +1,6 @@
 # Moroti Adegboyega’s portfolio
 
-A buildless, seven-page website for GitHub Pages. Edit the HTML directly. The site uses one shared stylesheet, self-hosted fonts and no JavaScript or external runtime dependencies.
+A buildless, seven-page website for GitHub Pages. Edit the HTML directly. The site uses one shared stylesheet, self-hosted fonts and a small optional script for decorative motion; there are no external runtime dependencies.
 
 ## Local review and maintenance
 
@@ -10,6 +10,8 @@ A buildless, seven-page website for GitHub Pages. Edit the HTML directly. The si
 4. Keep the web CV in `cv/index.html`. Update the download at `assets/documents/Moroti-Adegboyega-CV.pdf` when the web CV changes. The web CV also includes print styles for printing or saving an updated PDF.
 5. Add original publications and event listings to the relevant page. Date impact figures and name their source. Distinguish controlled prototype results from field validation.
 6. Review on a narrow and wide screen, follow internal and newly added external links, and check the PDF before proposing changes.
+
+The ocean contours, botanical drawing, engineering study and project index use shared styles in `assets/site.css`. `assets/motion.js` only starts decorative one-time animations; content and project links work without JavaScript. Keep illustrations decorative and respect reduced-motion preferences when adding motifs.
 
 ## Deployment
 
