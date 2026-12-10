@@ -294,3 +294,75 @@ figcaption { padding-block-start: .65rem; color: var(--muted); font-size: .875re
 @media (prefers-reduced-motion: reduce), print {
   .gear-icon { transition: none; }
 }
+
+/* Water, environment & engineering motion layer */
+:root { --water: #4f8796; --water-soft: #9cbcc4; --kelp: #758c79; }
+.site-header { position: relative; }
+.water-gauge { position: absolute; inset: auto 0 -1px 0; height: 2px; overflow: hidden; pointer-events: none; }
+.water-gauge span { display: block; height: 100%; background: linear-gradient(90deg, var(--kelp), var(--water)); transform-origin: left; transform: scaleX(0); }
+
+.tide { display: block; width: 100%; overflow: hidden; height: clamp(3rem, 6vw, 5.5rem); margin-block-start: 3rem; margin-block-end: -1px; }
+.tide path { transform-box: fill-box; }
+.tide-back { fill: var(--water-soft); opacity: .35; }
+.tide-mid { fill: var(--water); opacity: .3; }
+.tide-front { fill: var(--navy); opacity: .9; }
+.site-footer { position: relative; }
+
+.hero > .bubbles, .research-subhead .wrap > .bubbles, .bubbles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0 !important; }
+.bubbles span {
+  position: absolute; bottom: -20px; left: var(--x);
+  width: var(--s); height: var(--s); border-radius: 50%;
+  border: 1.5px solid var(--water); background: radial-gradient(circle at 30% 30%, #fff8, transparent 60%);
+  opacity: 0; animation: bubble-rise var(--d) linear var(--delay) infinite;
+}
+
+.award-band { position: relative; overflow: hidden; }
+.band-flow { position: absolute; inset: auto 0 0 0; width: 200%; height: 22px; pointer-events: none; }
+.band-flow path { fill: none; stroke: var(--water); stroke-width: 1.2; opacity: .5; }
+
+.section-title { position: relative; }
+.title-waterline { display: block; width: 7rem; height: .7rem; margin-top: .4rem; fill: none; stroke: var(--water); stroke-width: 1.5; stroke-linecap: round; }
+
+.button, figure.photo { position: relative; overflow: hidden; }
+.ripple {
+  position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%;
+  border: 2px solid #fff; pointer-events: none; animation: ripple .7s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tide path { animation: tide-drift 14s linear infinite; }
+  .tide-mid { animation-duration: 10s !important; animation-direction: reverse !important; }
+  .tide-front { animation-duration: 7s !important; }
+  .band-flow { animation: tide-drift 9s linear infinite; }
+  .hero-contours path, .subhead-contours path { animation: draw-line 1.6s ease-out both, contour-breathe 9s ease-in-out 1.6s infinite alternate; }
+  .hero-contours path:nth-child(2) { animation-delay: 0s, 2.4s; }
+  .hero-contours path:nth-child(3) { animation-delay: 0s, 3.2s; }
+  .technical-aside svg circle { transform-box: fill-box; transform-origin: center; animation: drum-turn 18s linear infinite; }
+  .engineering-illustration .water-line { stroke-dasharray: 6 6; animation: flow-dash 2.4s linear infinite; }
+  .botanical-growth path { transform-box: view-box; transform-origin: 50% 100%; animation: sway 6s ease-in-out infinite alternate; }
+  .gear-icon svg { animation: drum-turn 24s linear infinite; }
+  .portrait { animation: float 8s ease-in-out infinite alternate; }
+
+  .motion-ready [data-rise] { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .motion-ready [data-rise].is-revealed { opacity: 1; transform: none; }
+  .title-waterline:not(.is-drawn) path { stroke-dasharray: 100; stroke-dashoffset: 100; }
+  .title-waterline.is-drawn path { animation: draw-line 1.4s ease-out .2s both; }
+
+  @keyframes tide-drift { to { transform: translateX(-50%); } }
+  @keyframes contour-breathe { to { transform: translateY(-6px); } }
+  @keyframes drum-turn { to { rotate: 360deg; } }
+  @keyframes flow-dash { to { stroke-dashoffset: -24; } }
+  @keyframes sway { from { rotate: -1.5deg; } to { rotate: 1.5deg; } }
+  @keyframes float { to { transform: translateY(-8px); } }
+  @keyframes bubble-rise {
+    0% { opacity: 0; transform: translate(0, 0) scale(.6); }
+    10% { opacity: .7; }
+    50% { transform: translate(var(--sway), -45vh) scale(1); }
+    90% { opacity: .5; }
+    100% { opacity: 0; transform: translate(0, -90vh) scale(1.1); }
+  }
+  @keyframes ripple { to { transform: scale(18); opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .bubbles, .ripple, .band-flow { display: none; }
+}
